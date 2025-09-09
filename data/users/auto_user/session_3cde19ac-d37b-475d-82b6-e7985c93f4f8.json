@@ -1,0 +1,14 @@
+{
+  "user_id": "auto_user",
+  "created_at": "2025-08-20T22:54:05.241747",
+  "yaml_config": "# \ud83e\udd16 Chatbot Configuration Template\n# ======================================\n\n# Basic Information\nbot_info:\n  name: \"My Custom Chatbot\"\n  version: \"1.0.0\"\n  description: \"A personalized AI assistant\"\n  author: \"User\"\n  created: \"${datetime.now().strftime('%Y-%m-%d')}\"\n\n# Actions Configuration\nactions:\n  - action_group_id: greeting\n    group_actions:\n      - action_id: greet_user\n        effect:\n          effect_type: string_to_prompt\n          prompt_string: \"Greet the user warmly and introduce yourself.\"\n        trigger: conv_count:0:1\n        weight: 100\n    group_strategy: only_once\n\n# Cached Responses\ncached_response:\n  \"Hello\":\n    response: \"Hi there! I'm your AI assistant. How can I help you today?\"\n    tags: [\"greeting\", \"introduction\"]\n    use_case: \"greeting\"\n  \n  \"How are you?\":\n    response: \"I'm doing great! How about you?\"\n    tags: [\"wellbeing\", \"conversation\"]\n    use_case: \"wellbeing\"\n\n# Environment\nenv: \"production\"\n\n# User Fields (will be populated during training)\nuser_fields: {}\n\n# Use Cases (will be populated during training)\nuse_cases: []\n\n# RAG Configuration\nrag_config:\n  enabled: true\n  vector_db: \"faiss\"\n  embedding_model: \"sentence-transformers\"\n  similarity_threshold: 0.7\n",
+  "chat_history": [],
+  "use_cases": [],
+  "user_fields": [],
+  "actions": [],
+  "avatar_config": {
+    "gif_file": "cheerful_avatar.gif",
+    "position": "bottom-right",
+    "theme": "space"
+  }
+}

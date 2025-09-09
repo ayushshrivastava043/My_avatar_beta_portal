@@ -1,0 +1,447 @@
+/* 🚀 Space Theme - My_avatar_beta
+   =================================
+   
+   Cosmic space theme with stars, nebulas, and futuristic elements
+*/
+
+/* Space Theme Variables */
+:root {
+    --space-primary: #00d4ff;
+    --space-secondary: #00ff88;
+    --space-accent: #ff6b35;
+    --space-bg-primary: #0c0c0c;
+    --space-bg-secondary: #1a1a2e;
+    --space-bg-tertiary: #16213e;
+    --space-text-primary: #ffffff;
+    --space-text-secondary: #e0e0e0;
+    --space-border: #00ff88;
+    --space-glow: rgba(0, 255, 136, 0.3);
+}
+
+/* Body Space Theme */
+body.space-theme {
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated Background Stars */
+body.space-theme::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 40px 70px, #00d4ff, transparent),
+        radial-gradient(1px 1px at 90px 40px, #00ff88, transparent),
+        radial-gradient(1px 1px at 130px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 160px 30px, #00d4ff, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: space-float 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes space-float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-100px); }
+}
+
+/* Nebula Effect */
+body.space-theme::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 40% 40%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+    z-index: -1;
+    animation: nebula-pulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-pulse {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+}
+
+/* Header Space Theme */
+.space-theme .main-header {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(30px);
+    border-bottom: 2px solid var(--space-border);
+    box-shadow: 0 4px 30px rgba(0, 255, 136, 0.2);
+}
+
+.space-theme .header-content h1 {
+    background: linear-gradient(45deg, #00d4ff, #00ff88, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+.space-theme .header-content p {
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Theme Switcher Space */
+.space-theme .theme-btn {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--space-border);
+    color: var(--space-border);
+    backdrop-filter: blur(10px);
+}
+
+.space-theme .theme-btn:hover {
+    background: var(--space-border);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.space-theme .theme-btn.active {
+    background: var(--space-border);
+    color: #000;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.7);
+}
+
+/* Section Space Theme */
+.space-theme .main-content > section {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.space-theme .main-content > section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff88, transparent);
+    animation: space-scan 3s ease-in-out infinite;
+}
+
+@keyframes space-scan {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Section Headers Space */
+.space-theme h2 {
+    color: #00d4ff;
+    border-bottom: 2px solid #00ff88;
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.space-theme h3 {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* Buttons Space Theme */
+.space-theme .btn {
+    background: linear-gradient(45deg, #00d4ff, #00ff88);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.space-theme .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.space-theme .btn:hover::before {
+    left: 100%;
+}
+
+.space-theme .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.6);
+}
+
+/* YAML Editor Space Theme */
+.space-theme .yaml-editor-container {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+.space-theme #yaml-editor {
+    background: #0a0a0a;
+    color: #00ff88;
+    border: 1px solid #00d4ff;
+    box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+/* Chat Interface Space Theme */
+.space-theme .chat-interface {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.space-theme .chat-header {
+    border-bottom: 1px solid #00ff88;
+    background: linear-gradient(90deg, rgba(0, 255, 136, 0.1), transparent);
+}
+
+.space-theme .avatar-preview {
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+
+/* Chat Input Space Theme */
+.space-theme .chat-input {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00ff88;
+    color: #ffffff;
+}
+
+.space-theme .chat-input:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.space-theme .chat-send-btn {
+    background: linear-gradient(45deg, #00ff88, #00d4ff);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+
+.space-theme .chat-send-btn:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+}
+
+/* Analysis Cards Space Theme */
+.space-theme .analysis-card {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #00ff88;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.space-theme .analysis-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.05), transparent);
+    pointer-events: none;
+}
+
+.space-theme .prompt-display,
+.space-theme .analysis-display {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid #00d4ff;
+    box-shadow: inset 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+.space-theme .prompt-display pre {
+    color: #00ff88;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* User Info Form Space Theme */
+.space-theme .user-info-form,
+.space-theme .user-info-display {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #00ff88;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.space-theme .form-group label {
+    color: #00ff88;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+.space-theme .form-group input,
+.space-theme .form-group textarea {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid #00ff88;
+    color: #ffffff;
+}
+
+.space-theme .form-group input:focus,
+.space-theme .form-group textarea:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Floating Avatar Space Theme */
+.space-theme .floating-avatar .avatar-container img {
+    animation: space-float-avatar 4s ease-in-out infinite;
+}
+
+@keyframes space-float-avatar {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.space-theme .avatar-status {
+    background: #00ff88;
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}
+
+.space-theme .status-dot {
+    background: #00ff88;
+    animation: space-pulse 2s ease-in-out infinite;
+}
+
+@keyframes space-pulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1);
+        box-shadow: 0 0 5px rgba(0, 255, 136, 0.8);
+    }
+    50% { 
+        opacity: 0.7; 
+        transform: scale(1.2);
+        box-shadow: 0 0 20px rgba(0, 255, 136, 1);
+    }
+}
+
+/* Modal Space Theme */
+.space-theme .avatar-upload-modal {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(20px);
+}
+
+.space-theme .modal-content {
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+}
+
+/* Scrollbar Space Theme */
+.space-theme ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.space-theme ::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #00ff88, #00d4ff);
+    border-radius: 4px;
+}
+
+.space-theme ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #00d4ff, #00ff88);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* Loading Animation Space Theme */
+.space-theme .loading::after {
+    border: 2px solid #00ff88;
+    border-top: 2px solid transparent;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+}
+
+/* Hover Effects Space Theme */
+.space-theme .main-content > section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.space-theme .analysis-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    border-color: #00d4ff;
+}
+
+/* Responsive Space Theme */
+@media (max-width: 768px) {
+    .space-theme .main-content > section {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .space-theme .floating-avatar .avatar-container img {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Special Space Effects */
+.space-theme .session-info {
+    background: rgba(0, 255, 136, 0.15);
+    border: 1px solid #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+.space-theme .session-info code {
+    background: rgba(0, 0, 0, 0.7);
+    color: #00ff88;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* Cosmic Particles Effect */
+.space-theme .cosmic-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.space-theme .cosmic-particles::before,
+.space-theme .cosmic-particles::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #00ff88;
+    border-radius: 50%;
+    animation: cosmic-float 8s linear infinite;
+}
+
+.space-theme .cosmic-particles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.space-theme .cosmic-particles::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: 4s;
+}
+
+@keyframes cosmic-float {
+    0% { 
+        transform: translateY(0px) scale(1);
+        opacity: 0;
+    }
+    50% { 
+        opacity: 1;
+    }
+    100% { 
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+    }
+}

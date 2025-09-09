@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 My_avatar_beta - Chatbot Training Portal</title>
+    
+    <!-- CSS Dependencies -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/main.css">
+    
+    <!-- Theme-specific CSS -->
+    <link rel="stylesheet" href="/static/css/space-theme.css" id="space-theme">
+    <link rel="stylesheet" href="/static/css/ocean-theme.css" id="ocean-theme" disabled>
+</head>
+<body class="space-theme">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <h1><i class="fas fa-robot"></i> My_avatar_beta</h1>
+            <p>User Training Portal for Custom Chatbots</p>
+            
+            <!-- Theme Switcher -->
+            <div class="theme-switcher">
+                <button class="theme-btn active" data-theme="space">
+                    <i class="fas fa-rocket"></i> Space
+                </button>
+                <button class="theme-btn" data-theme="ocean">
+                    <i class="fas fa-water"></i> Ocean
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Session Management -->
+        <section class="session-section">
+            <div class="container">
+                <h2><i class="fas fa-play-circle"></i> Start Training Session</h2>
+                <div class="session-controls">
+                    <button id="create-session-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create New Session
+                    </button>
+                    <div id="session-info" class="session-info" style="display: none;">
+                        <span>Session ID: <code id="current-session-id"></code></span>
+                        <span>User ID: <code id="current-user-id"></code></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YAML Template Generator -->
+        <section class="yaml-section">
+            <div class="container">
+                <h2><i class="fas fa-file-code"></i> YAML Configuration Editor</h2>
+                <div class="yaml-editor-container">
+                    <div class="editor-toolbar">
+                        <button id="save-yaml-btn" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                        <button id="reset-yaml-btn" class="btn btn-warning">
+                            <i class="fas fa-undo"></i> Reset to Default
+                        </button>
+                        <button id="download-yaml-btn" class="btn btn-info">
+                            <i class="fas fa-download"></i> Download YAML
+                        </button>
+                    </div>
+                    <textarea id="yaml-editor"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cursor Type Chatbox -->
+        <section class="chatbox-section">
+            <div class="container">
+                <h2><i class="fas fa-comments"></i> Configuration Chat Assistant</h2>
+                <div class="chatbox-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="config-chat-input" placeholder="Ask me to modify your YAML configuration... (e.g., 'Add a greeting action', 'Change bot name to MyBot')" class="chat-input">
+                        <button id="config-chat-send" class="chat-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="config-chat-messages" class="chat-messages"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Testing System -->
+        <section class="testing-section">
+            <div class="container">
+                <h2><i class="fas fa-vial"></i> Chatbot Testing System</h2>
+                <div class="testing-container">
+                    <div class="chat-interface">
+                        <div class="chat-header">
+                            <div class="avatar-preview">
+                                <img id="testing-avatar" src="/static/images/20250819-1937-Chic-Animated-Co-unscreen.gif" alt="Testing Avatar" class="avatar-img">
+                            </div>
+                            <div class="chat-info">
+                                <h3 id="bot-name">My Custom Chatbot</h3>
+                                <p id="bot-status">Ready for testing</p>
+                            </div>
+                        </div>
+                        
+                        <div id="testing-chat-messages" class="chat-messages"></div>
+                        
+                        <div class="chat-input-area">
+                            <input type="text" id="testing-chat-input" placeholder="Type your message to test the chatbot..." class="chat-input">
+                            <button id="testing-chat-send" class="chat-send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Engine Analysis -->
+        <section class="analysis-section">
+            <div class="container">
+                <h2><i class="fas fa-brain"></i> AI Engine Analysis</h2>
+                <div class="analysis-grid">
+                    <!-- Final Prompt -->
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-terminal"></i> Final Prompt Sent to LLM</h3>
+                        <div class="prompt-display">
+                            <pre id="final-prompt-display">No prompt generated yet. Start a conversation to see the prompt.</pre>
+                        </div>
+                    </div>
+                    
+                    <!-- Use Cases -->
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-list-check"></i> Generated Use Cases</h3>
+                        <div id="use-cases-display" class="analysis-display">
+                            <p class="no-data">No use cases generated yet.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- User Fields -->
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-user-tag"></i> User Fields</h3>
+                        <div id="user-fields-display" class="analysis-display">
+                            <p class="no-data">No user fields extracted yet.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-bolt"></i> Actions Triggered</h3>
+                        <div id="actions-display" class="analysis-display">
+                            <p class="no-data">No actions triggered yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- User Information Database -->
+        <section class="user-info-section">
+            <div class="container">
+                <h2><i class="fas fa-database"></i> User Information Database</h2>
+                <div class="user-info-container">
+                    <div class="auto-capture-info">
+                        <h3>🔄 Automatic Data Capture</h3>
+                        <p>This system automatically captures your information from the testing chat conversations. Every time you chat with the bot, relevant information is extracted and stored.</p>
+                        <div class="capture-status">
+                            <span class="status-indicator active"></span>
+                            <span>Auto-capture: <strong>ACTIVE</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="user-data-display">
+                        <h3>📊 Extracted Information</h3>
+                        <div class="data-categories">
+                            <div class="category">
+                                <h4>👤 Personal Info</h4>
+                                <div id="personal-info" class="info-display">No data captured yet</div>
+                            </div>
+                            <div class="category">
+                                <h4>🏢 Professional Info</h4>
+                                <div id="professional-info" class="info-display">No data captured yet</div>
+                            </div>
+                            <div class="category">
+                                <h4>🎯 Use Cases</h4>
+                                <div id="use-cases" class="info-display">No data captured yet</div>
+                            </div>
+                            <div class="category">
+                                <h4>📝 Chat History</h4>
+                                <div id="chat-history" class="info-display">No data captured yet</div>
+                            </div>
+                        </div>
+                        
+                        <div class="raw-json-section">
+                            <h4>📄 Raw JSON Data</h4>
+                            <div id="user-data-json" class="json-display">
+                                <pre><code>No data available</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <!-- JavaScript Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/yaml/yaml.min.js"></script>
+    
+    <!-- Chic Avatar Overlay System -->
+    <script src="/static/js/chic-avatar-overlay.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/yaml-editor.js"></script>
+    <script src="/static/js/chat-system.js"></script>
+
+
+        
+
+
+
+</body>
+</html>

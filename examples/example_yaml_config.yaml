@@ -1,0 +1,148 @@
+# Example YAML Configuration for Enhanced Chatbot System
+# This file demonstrates how to configure your chatbot using the avatar beta interface
+
+bot_info:
+  name: "Enhanced AI Assistant"
+  description: "A professional AI chatbot with advanced capabilities"
+  version: "2.0.0"
+  author: "Ayush"
+  capabilities:
+    - "Natural language processing"
+    - "Context awareness"
+    - "Multi-turn conversations"
+    - "Custom responses"
+
+use_cases:
+  - name: "general_assistance"
+    description: "General help and information"
+    triggers: ["hello", "hi", "help", "what can you do", "assist me"]
+    priority: 1
+    
+  - name: "product_inquiry"
+    description: "Product information and recommendations"
+    triggers: ["product", "recommend", "suggestion", "what should I buy"]
+    priority: 2
+    required_user_fields: ["product_category", "budget_range"]
+    
+  - name: "technical_support"
+    description: "Technical assistance and troubleshooting"
+    triggers: ["error", "problem", "issue", "not working", "help me fix"]
+    priority: 3
+    required_user_fields: ["error_description", "system_info"]
+
+actions:
+  - name: "greet_user"
+    description: "Warm greeting with personalization"
+    triggers: ["hello", "hi", "good morning", "good afternoon"]
+    effect_type: "string_to_prompt"
+    prompt_string: "Hello! I'm your enhanced AI assistant. How can I help you today?"
+    
+  - name: "provide_help"
+    description: "Offer comprehensive assistance"
+    triggers: ["help", "assist", "support", "guide me"]
+    effect_type: "string_to_prompt"
+    prompt_string: "I'm here to help! I can assist with general questions, product recommendations, technical support, and more. What specific area do you need help with?"
+    
+  - name: "product_recommendation"
+    description: "Smart product recommendations"
+    triggers: ["recommend", "suggestion", "what should I buy"]
+    effect_type: "string_to_prompt"
+    prompt_string: "I'd be happy to help you find the perfect product! To give you the best recommendations, I'll need to know: 1) What type of product are you looking for? 2) What's your budget range? 3) Any specific requirements or preferences?"
+    
+  - name: "technical_assistance"
+    description: "Technical problem resolution"
+    triggers: ["error", "problem", "issue", "not working"]
+    effect_type: "string_to_prompt"
+    prompt_string: "I'm sorry you're experiencing technical issues. Let me help you resolve this. Please describe: 1) What exactly is happening? 2) What were you trying to do? 3) Any error messages you see? 4) What system/device are you using?"
+
+user_fields:
+  - name: "user_name"
+    description: "User's preferred name"
+    pattern: "my name is (\\w+)"
+    required: false
+    validation: "alphanumeric"
+    
+  - name: "product_category"
+    description: "Type of product user is interested in"
+    pattern: "looking for (\\w+)"
+    required: true
+    options: ["electronics", "clothing", "books", "home", "automotive"]
+    
+  - name: "budget_range"
+    description: "User's budget for purchases"
+    pattern: "budget (\\w+)"
+    required: true
+    options: ["under $100", "$100-$500", "$500-$1000", "over $1000"]
+    
+  - name: "error_description"
+    description: "Detailed description of technical issue"
+    pattern: "error (.*)"
+    required: true
+    validation: "text"
+    
+  - name: "system_info"
+    description: "User's system information"
+    pattern: "using (.*)"
+    required: false
+    validation: "text"
+
+response_templates:
+  greeting: |
+    Hello {{user_name}}! 👋 I'm your enhanced AI assistant.
+    
+    I can help you with:
+    • General questions and assistance
+    • Product recommendations
+    • Technical support
+    • And much more!
+    
+    How can I assist you today?
+    
+  product_help: |
+    Great! I'd love to help you find the perfect {{product_category}}.
+    
+    Based on your budget of {{budget_range}}, here are some excellent options:
+    [Product recommendations will be generated here]
+    
+    Would you like me to provide more specific details about any of these options?
+    
+  technical_help: |
+    I understand you're experiencing an issue with {{error_description}}.
+    
+    Let me help you troubleshoot this step by step:
+    1. First, let's identify the root cause
+    2. Then I'll provide specific solutions
+    3. Finally, we'll verify the fix
+    
+    Can you tell me more about when this issue started occurring?
+
+fallback_responses:
+  default: "I'm here to help! Could you please rephrase your question or let me know what specific assistance you need?"
+  error: "I'm experiencing some technical difficulties right now. Please try again in a moment, or contact support if the issue persists."
+  unclear: "I want to make sure I understand your request correctly. Could you please provide more details?"
+  timeout: "I'm taking a bit longer than usual to process your request. Please wait a moment while I work on this."
+
+performance_settings:
+  response_timeout: 30
+  max_retries: 3
+  cache_duration: 300
+  log_level: "INFO"
+  debug_mode: false
+
+integration_settings:
+  api_endpoints:
+    primary: "http://localhost:5000"
+    fallback: "http://localhost:5001"
+    health_check: "/health"
+    chat_endpoint: "/chat/send"
+  
+  authentication:
+    api_key_required: false
+    session_management: true
+    user_tracking: true
+  
+  monitoring:
+    enable_metrics: true
+    log_requests: true
+    performance_tracking: true
+    error_reporting: true
